@@ -1,0 +1,25 @@
+
+# --- 必须忽略的敏感文件 ---
+.env
+.env.*
+*.key
+*.pem
+
+# --- Python 编译文件 (垃圾文件) ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- 虚拟环境 (本地环境，不要上传) ---
+.venv/
+venv/
+ENV/
+
+# --- IDE 配置文件 (PyCharm/VSCode 配置，通常是个人的) ---
+.idea/
+.vscode/
+*.swp
+
+# --- 操作系统生成的文件 ---
+.DS_Store
+Thumbs.db
