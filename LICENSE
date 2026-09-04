@@ -1,0 +1,45 @@
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 linhongyu510
+
+## 为什么本仓库采用 CC BY-NC-SA 4.0
+
+本仓库在 `L6/layoutreader/` 下内置（vendored）了上游项目
+https://github.com/ppaanngggg/layoutreader ，该项目以
+**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**
+授权（见 `L6/layoutreader/LICENSE`）。
+
+CC BY-NC-SA 的 ShareAlike（相同方式共享）条款要求：基于该素材的改编作品必须
+以相同或兼容的许可发布。为避免与上游许可冲突、并向使用者准确传达实际可用范围，
+本仓库整体采用同一许可，而非 MIT / Apache-2.0 等宽松许可。
+
+## 这对你意味着什么
+
+允许：
+  - 复制、分发本仓库内容
+  - 修改、二次创作（改编）
+  - 用于学习、教学、研究等**非商业**用途
+
+条件：
+  - **署名（BY）**：保留原作者署名与本许可声明，并指明是否作出修改
+  - **非商业（NC）**：不得用于主要以商业获利为目的的用途
+  - **相同方式共享（SA）**：分发改编作品时须采用相同许可
+
+## 若你需要商业使用
+
+请勿直接使用本仓库。可行路径：删除 `L6/layoutreader/` 目录（即放弃 Lab 3 的
+阅读顺序模块），改为引入许可更宽松的替代方案，并自行确认其余依赖
+（PaddleOCR、transformers、LangChain 等）各自的许可条款是否满足你的场景。
+
+各第三方组件的许可归属详见 `NOTICE` 文件。
+
+## 许可全文
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+Public License 全文：
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+许可摘要（人类可读版）：
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+本目录下 `L6/layoutreader/LICENSE` 保留了上游提供的许可全文副本。

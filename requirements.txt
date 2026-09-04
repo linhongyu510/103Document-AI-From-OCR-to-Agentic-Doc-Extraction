@@ -1,21 +1,50 @@
+# =============================================================
+# Document AI: From OCR to Agentic Document Extraction
+# Python 3.10 - 3.12 推荐（paddlepaddle 3.0.0 尚未提供 3.13+ 官方 wheel）
+#
+# 安装：pip install -r requirements.txt
+# 另需系统级依赖 Tesseract（仅 L2 使用），见 README「系统依赖」
+# =============================================================
+
+# PaddlePaddle CPU 版官方源
 --extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cpu/
 
+# ---------- Jupyter 运行环境 ----------
 ipykernel
 jupyter
+
+# ---------- 数据处理与可视化 ----------
+numpy
 pandas
 matplotlib
-transformers
-torch
+pillow
+opencv-python          # L4/L6：cv2 绘制 OCR / 版面框
+
+# ---------- L2：传统 OCR（Tesseract） ----------
+pytesseract
+
+# ---------- L4/L6：深度学习 OCR 与版面检测 ----------
 paddlepaddle==3.0.0
 paddleocr
-pytesseract
-pillow
+
+# ---------- L6：LayoutReader 阅读顺序（LayoutLMv3） ----------
+torch
+transformers
+
+# ---------- LLM / Agent 编排（锁定 0.1.x 系列，API 与课程一致） ----------
 langchain==0.1.20
 langchain-community==0.0.38
 langchain-openai==0.1.7
 langchain-core==0.1.52
-python-dotenv
+openai                 # L11：直接调用 embeddings 接口
+
+# ---------- L8/L9：LandingAI Agentic Document Extraction ----------
 landingai-ade
-pymupdf
-pydantic_settings
+pymupdf                # PDF 渲染（helper.py 中 pymupdf / fitz）
+
+# ---------- L11：向量检索 RAG ----------
 chromadb
+
+# ---------- 配置管理 ----------
+python-dotenv
+pydantic_settings

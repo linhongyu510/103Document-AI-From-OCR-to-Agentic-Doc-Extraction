@@ -1,0 +1,87 @@
+# NOTICE
+
+本仓库包含第三方素材与内置代码，各自的来源与许可如下。使用、分发或二次创作前请
+先确认相关条款。
+
+---
+
+## 1. 内置第三方代码（vendored）
+
+### LayoutReader — `L6/layoutreader/`
+
+| 项目 | 说明 |
+|------|------|
+| 上游仓库 | https://github.com/ppaanngggg/layoutreader |
+| 作者 | Hantian Pang |
+| 许可 | **CC BY-NC-SA 4.0**（禁止商业使用） |
+| 许可副本 | `L6/layoutreader/LICENSE` |
+| 引用信息 | `L6/layoutreader/CITATION.cff` |
+| 用途 | Lab 3 中预测文档阅读顺序 |
+
+该许可的 ShareAlike 条款决定了本仓库整体的许可选择，详见 `LICENSE`。
+
+引用格式（来自上游 CITATION.cff）：
+
+> Pang, Hantian. *Faster LayoutReader based on LayoutLMv3*, v1.0.0, 2024-02-28.
+> https://github.com/ppaanngggg/layoutreader
+
+LayoutReader 的原始研究由 Microsoft Research 发表：
+https://github.com/microsoft/unilm/tree/master/layoutreader
+
+---
+
+## 2. 运行时依赖的预训练模型（不随仓库分发，运行时按需下载）
+
+| 模型 | 来源 | 许可 | 使用位置 |
+|------|------|------|----------|
+| `hantian/layoutreader` | Hugging Face Hub | CC BY-NC-SA 4.0 | Lab 3 |
+| `microsoft/layoutlmv3-large`（上游基座） | Hugging Face Hub | 见模型卡 | Lab 3 间接依赖 |
+| PaddleOCR 检测/识别/版面模型 | PaddlePaddle 官方 | Apache-2.0 | Lab 2、Lab 3 |
+
+首次运行相关 Lab 时，这些权重会自动下载到本地缓存目录，不包含在本仓库中。
+
+---
+
+## 3. 课程来源与示例文档
+
+本仓库为 DeepLearning.AI 短课程
+**《Document AI: From OCR to Agentic Doc Extraction》**（与 LandingAI 合作出品，
+讲师 David Park、Andrea Kropp）的学习实践记录。
+
+课程主页：
+https://www.deeplearning.ai/short-courses/document-ai-from-ocr-to-agentic-doc-extraction/
+
+各 Lab 目录下的示例文档（发票、收据、账单、报告、表格、手写件、10-K 等）来自课程
+提供的教学素材，版权归其各自所有者，此处仅用于学习与技术验证目的。若你是相关素材
+的权利人并希望移除，请通过仓库 Issue 联系。
+
+`L11/apple_10k.pdf` 为 Apple Inc. 公开披露的年度报告（Form 10-K），属公开信息。
+
+---
+
+## 4. helper.py 的代码来源
+
+`helper.py`（及各 Lab 目录下的同名副本）中的边界框可视化函数改编自 LandingAI 官方
+示例代码，来源已在文件内注释标注：
+
+- https://docs.landing.ai/ade/ade-python#visualize-parsed-chunks:-draw-bounding-boxes
+- https://github.com/landing-ai/ade-helper-scripts
+
+---
+
+## 5. 主要 Python 依赖及其许可（概览）
+
+| 依赖 | 许可 |
+|------|------|
+| PaddlePaddle / PaddleOCR | Apache-2.0 |
+| transformers / PyTorch | Apache-2.0 / BSD-3-Clause |
+| LangChain 系列 | MIT |
+| ChromaDB | Apache-2.0 |
+| PyMuPDF | AGPL-3.0（商业使用需商业授权） |
+| pytesseract / Tesseract | Apache-2.0 |
+| openai (Python SDK) | Apache-2.0 |
+| Pillow | MIT-CMU |
+| OpenCV (opencv-python) | Apache-2.0 |
+
+注意：**PyMuPDF 采用 AGPL-3.0**，若用于闭源商业场景需向 Artifex 取得商业授权。
+上表为便于查阅的概览，具体条款请以各项目官方声明为准。
