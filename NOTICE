@@ -61,8 +61,8 @@ https://www.deeplearning.ai/short-courses/document-ai-from-ocr-to-agentic-doc-ex
 
 ## 4. helper.py 的代码来源
 
-`helper.py`（及各 Lab 目录下的同名副本）中的边界框可视化函数改编自 LandingAI 官方
-示例代码，来源已在文件内注释标注：
+`helper.py`（仓库根目录，各 Lab 目录下为转发存根）中的边界框可视化函数改编自
+LandingAI 官方示例代码，来源已在文件内注释标注：
 
 - https://docs.landing.ai/ade/ade-python#visualize-parsed-chunks:-draw-bounding-boxes
 - https://github.com/landing-ai/ade-helper-scripts

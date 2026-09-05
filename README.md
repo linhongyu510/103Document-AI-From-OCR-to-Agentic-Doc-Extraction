@@ -259,14 +259,15 @@ jupyter lab
 ├── L11/                    # 实验 6：RAG 问答
 │   ├── apple_10k.pdf       #   Apple 年报语料
 │   └── ade_outputs/        #   预解析结果（markdown + chunks）
-├── helper.py               # 可视化工具（边界框绘制、PDF 渲染、区域裁剪）
+├── helper.py               # 可视化工具唯一实现（边界框、PDF 渲染、区域裁剪）
+├── tests/test_helper.py    # helper 的回归测试
 ├── requirements.txt        # Python 依赖
 ├── .env.example            # 环境变量模板
 ├── LICENSE                 # CC BY-NC-SA 4.0（原因见文件内说明）
 └── NOTICE                  # 第三方组件许可归属
 ```
 
-> `helper.py` 在 L8 / L9 / L11 下各有一份内容相同的副本，以保证各实验目录可独立运行 —— 这是课程环境的原始设计，此处予以保留。
+> `L8/`、`L9/`、`L11/` 下的 `helper.py` 是**转发存根**（约 50 行），只把根目录实现重新导出，因此这些目录既能独立运行，实现又只存在一处。要修改工具函数，请编辑根目录的 `helper.py`。
 
 ---
 
@@ -304,6 +305,20 @@ L2 的 `ChatOpenAI` 显式通过 `os.getenv()` 传入 model / base_url / api_key
 <summary><b>每次运行结果不完全一致？</b></summary>
 
 正常现象。ADE 与 LLM 均为生成式模型，输出存在合理波动（课程原文亦有说明）。L2/L4 中部分实验刻意保留了 `temperature=1`。
+
+</details>
+
+<details>
+<summary><b>为什么各 Lab 目录下还有一个 helper.py？</b></summary>
+
+那是**转发存根**，不含实现，只把根目录 `helper.py` 的接口重新导出。这样设计的原因：notebook 里写的是 `from helper import ...`（L8/L9）和 `import helper`（L11），若从 Lab 目录启动 Jupyter，Python 只会在当前目录找 `helper` 模块。存根让两种启动方式都能工作，同时避免维护多份重复代码。
+
+修改工具函数请只改根目录的 `helper.py`。改完可跑回归测试确认没破坏调用方：
+
+```bash
+python tests/test_helper.py          # 无需 pytest
+python -m pytest tests/ -v           # 或用 pytest
+```
 
 </details>
 
